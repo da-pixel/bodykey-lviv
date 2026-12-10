@@ -143,7 +143,7 @@ body.open{overflow:hidden}
 .arrows{display:flex;gap:8px}
 .arrows button{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:20px;cursor:pointer;transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
 .arrows button:hover{transform:scale(1.1)}
-.reels{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 4px 12px;margin-top:4px;scrollbar-width:none;-ms-overflow-style:none}
+.reels{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 0 28px;margin-top:4px;scrollbar-width:none;-ms-overflow-style:none}
 .reels::-webkit-scrollbar{display:none}
 .reel{flex:0 0 220px;aspect-ratio:9/16;scroll-snap-align:start;border-radius:22px;position:relative;overflow:hidden;text-decoration:none;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;background:linear-gradient(160deg,var(--c1),var(--c2));box-shadow:0 24px 40px -28px rgba(44,0,33,.7);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
 .reel:hover{transform:translateY(-6px) rotate(-1deg)}
@@ -155,9 +155,18 @@ body.open{overflow:hidden}
 .reel .tg{position:absolute;top:14px;left:14px;font-size:12px;font-weight:700;background:rgba(255,255,255,.9);color:#2c0021;border-radius:999px;padding:4px 10px}
 .reel b{position:relative;font-size:17px;line-height:1.2}
 .reel small{position:relative;margin-top:8px;font-size:13px;opacity:.85;display:flex;gap:6px;align-items:center}
-.ig{flex:0 0 340px;scroll-snap-align:start}
-.ig .instagram-media{margin:0!important;min-width:0!important;width:100%!important;max-width:340px!important;border-radius:22px!important;overflow:hidden}
-@media(max-width:480px){.ig{flex-basis:86vw}}
+.reels>*{flex:0 0 var(--w,220px)!important;scroll-snap-align:start}
+.reels{cursor:grab;-webkit-user-select:none;user-select:none;overscroll-behavior-x:contain}
+.reels.drag{scroll-snap-type:none;cursor:grabbing}
+.reels.drag>*{transition:none!important}
+.arrows button:disabled{opacity:.3;cursor:default;transform:none}
+.ig{position:relative;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:10px;box-shadow:0 24px 40px -30px rgba(44,0,33,.6);display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.ig .instagram-media{margin:0!important;min-width:0!important;width:100%!important;max-width:none!important;border-radius:18px!important;overflow:hidden}
+.ig .cover{position:absolute;inset:0;z-index:2}
+.ig.live .cover{display:none}
+.ig .cover span{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:13px;font-weight:700;padding:7px 14px;border-radius:999px;white-space:nowrap;opacity:0;transition:opacity .2s}
+.ig:hover .cover span{opacity:.92}
+@media(max-width:400px){.ig{padding:6px}}
 .reels-note{font-size:13px;color:var(--mute);margin:6px 0 0}
 @media(max-width:480px){.reel{flex-basis:180px}}
 @media(max-width:900px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -181,7 +190,7 @@ body.open{overflow:hidden}
         <h3>Детокс</h3><p>Обгортання, парафін, грязьові аплікації та кріо-бандаж.</p></a>
     </div>
     <div class="reels-h"><h3>Дивіться в рілсах</h3><div class="arrows"><button type="button" id="rp" aria-label="Попередні">←</button><button type="button" id="rn" aria-label="Наступні">→</button></div></div>
-    <div class="reels" id="reels" tabindex="0"></div>
+    <div class="reels" id="reels" tabindex="0" data-min="346"></div>
     
   </div>
 </section>
@@ -291,11 +300,26 @@ document.getElementById('l-device').innerHTML=rows(device);
 document.getElementById('l-detox').innerHTML=rows(detox);
 const reels=[["C4YROwuKFN7","Шугарінг","Шугарінг: гладкість і догляд за шкірою","27,6 тис.","#e9a7c9","#b04d7d"],["De31A9XMNyE","Ручний масаж","Легкість у спині після масажу","460 тис.","#c25d8a","#2c0021"],["DeOvdx8s8GT","Ручний масаж","Як відпускає напруга в шиї та потилиці","8,4 млн","#8c3d66","#2c0021"],["DdtazFqMO7n","Лімфодренаж","Мінус зайва рідина — ноги стрункіші","34,1 тис.","#f0b8d6","#c25d8a"],["DeZmOSrs5D5","Баночний масаж","Як вакуум банки розслабляє м'язи","109 тис.","#d77aa6","#5a1546"]];
 const rl=document.getElementById('reels');
-rl.innerHTML=reels.map(([c])=>`<div class="ig"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/${c}/" data-instgrm-version="14"><a href="https://www.instagram.com/reel/${c}/">Дивитися рілс в Instagram</a></blockquote></div>`).join('');
+rl.innerHTML=reels.map(([c])=>`<div class="ig"><div class="cover"><span>Натисніть, щоб увімкнути</span></div><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/${c}/" data-instgrm-version="14"><a href="https://www.instagram.com/reel/${c}/">Дивитися рілс в Instagram</a></blockquote></div>`).join('');
 const ig=document.createElement('script');ig.async=true;ig.src='https://www.instagram.com/embed.js';document.body.appendChild(ig);
-const step=d=>rl.scrollBy({left:d*(rl.querySelector('.ig').offsetWidth+16),behavior:'smooth'});
-document.getElementById('rp').onclick=()=>step(-1);document.getElementById('rn').onclick=()=>step(1);
+const rp=document.getElementById('rp'),rn=document.getElementById('rn'),GAP=16,MIN=+rl.dataset.min||220;
+const kids=()=>[...rl.children];
+const unit=()=>kids()[0].getBoundingClientRect().width+GAP;
+const upd=()=>{rp.disabled=rl.scrollLeft<4;rn.disabled=rl.scrollLeft>rl.scrollWidth-rl.clientWidth-4};
+const fit=()=>{const W=rl.clientWidth,n=Math.max(1,Math.floor((W+GAP)/(MIN+GAP)));rl.style.setProperty('--w',((W-(n-1)*GAP)/n)+'px');rl.scrollLeft=Math.round(rl.scrollLeft/unit())*unit();upd()};
+const unlive=()=>kids().forEach(k=>k.classList.remove('live'));
+const go=i=>{unlive();rl.scrollTo({left:Math.max(0,i)*unit(),behavior:'smooth'})};
+const step=d=>go(Math.round(rl.scrollLeft/unit())+d);
+rp.onclick=()=>step(-1);rn.onclick=()=>step(1);
 rl.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+rl.addEventListener('scroll',upd,{passive:true});
+const reelsRO=new ResizeObserver(fit);reelsRO.observe(rl);
+let down=false,moved=false,sx=0,sl=0;
+rl.addEventListener('dragstart',e=>e.preventDefault());
+rl.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;down=true;moved=false;sx=e.clientX;sl=rl.scrollLeft});
+window.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx;if(!moved&&Math.abs(dx)>5){moved=true;unlive();rl.classList.add('drag')}if(moved)rl.scrollLeft=sl-dx});
+window.addEventListener('pointerup',e=>{if(!down)return;down=false;if(!moved)return;rl.classList.remove('drag');const u=unit(),dx=e.clientX-sx,s=Math.round(sl/u);go(Math.abs(dx)>u*.15?s-Math.sign(dx)*Math.max(1,Math.round(Math.abs(dx)/u)):s)});
+rl.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false;return}const c=e.target.closest('.cover');if(c){unlive();c.parentElement.classList.add('live')}},true);
 document.getElementById('l-combo').innerHTML=combo.map(([t,w,o,n])=>`<a class="cmb" href="#contact" title="Записатися: ${t}"><h3>${t}</h3><p class="what">${w}</p><span class="old">${g(o)}</span><span class="new">${g(n)}</span><span class="save">економія ${g(o-n)}</span><span class="go">Записатися →</span></a>`).join('');
 }
 {const b=document.getElementById('burger'),m=document.getElementById('menu');
