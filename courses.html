@@ -51,6 +51,22 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 .nav a:not(.pill):hover::after{transform:scaleX(1)}
 .nav .pill{background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:999px}
 @media(max-width:600px){.nav{margin-left:0;width:100%;font-size:14px;gap:4px 14px}}
+.burger{display:none;position:fixed;top:12px;right:14px;z-index:30;width:52px;height:52px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);cursor:pointer;place-items:center;box-shadow:0 10px 24px -10px rgba(44,0,33,.6);transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
+.burger:active{transform:scale(.92)}
+.burger i{position:absolute;left:15px;right:15px;height:2px;border-radius:2px;background:currentColor;transition:transform .35s,opacity .2s}
+.burger i:nth-child(1){top:19px}.burger i:nth-child(2){top:25px}.burger i:nth-child(3){top:31px}
+.open .burger i:nth-child(1){transform:translateY(6px) rotate(45deg)}.open .burger i:nth-child(2){opacity:0}.open .burger i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.menu{position:fixed;inset:0;z-index:25;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:90px 28px 40px;background:radial-gradient(circle at 85% 10%,light-dark(#ffc9ee,#5a1546),transparent 55%),linear-gradient(165deg,light-dark(#fbeef6,#1b0716),light-dark(#f3c6e0,#2a0d23));clip-path:circle(0 at calc(100% - 40px) 38px);transition:clip-path .55s cubic-bezier(.7,0,.2,1);visibility:hidden}
+.open .menu{clip-path:circle(150% at calc(100% - 40px) 38px);visibility:visible}
+.menu a{font-size:32px;font-weight:800;text-decoration:none;padding:8px 0;opacity:0;transform:translateY(16px);transition:opacity .4s,transform .4s;display:flex;align-items:center;gap:14px}
+.menu a::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--acc);flex:none}
+.open .menu a{opacity:1;transform:none}
+.menu a.pill{margin-top:18px;align-self:flex-start;font-size:18px;background:var(--acc);color:#fff;padding:14px 24px;border-radius:999px}
+.menu a.pill::before{display:none}
+.menu .mlogo{position:absolute;top:14px;left:20px;width:48px;height:48px}
+body.open{overflow:hidden}
+@media(max-width:600px){.top{position:absolute;left:0;right:0;background:transparent;border:0;backdrop-filter:none}.top .nav{display:none}.burger{display:grid}.hero{padding-top:88px}}
+@media(min-width:601px){.menu{display:none}}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -75,6 +91,8 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
     </nav>
   </div>
 </header>
+<button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false"><i></i><i></i><i></i></button>
+<nav class="menu" id="menu" aria-label="Меню"><svg class="mlogo" aria-hidden="true"><use href="#bk"/></svg></nav>
 
 <style>
 .hero{background:var(--bg2);overflow:hidden}
@@ -289,6 +307,12 @@ f.addEventListener('submit',e=>{
 });
 cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(msg.textContent);cp.textContent='Скопійовано ✓'}catch(x){cp.textContent='Виділіть текст вручну'}});
 }
+{const b=document.getElementById('burger'),m=document.getElementById('menu');
+[...document.querySelectorAll('.top .nav a')].forEach((a,i)=>{const c=a.cloneNode(true);c.style.transitionDelay=(.12+i*.06)+'s';m.appendChild(c)});
+const set=o=>{document.body.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};
+b.onclick=()=>set(!document.body.classList.contains('open'));
+m.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});}
 </script>
 </body>
 </html>
